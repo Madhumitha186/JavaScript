@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz using HTML DOM</title>
+    <link rel="stylesheet" href="quiz.css">   
+</head>
+
+<body>
+
+<div class="quiz-box">
+    <h2>Quiz</h2>
+    <h1 id="question" style="display: flex;">Question</h1>
+
+    <button class="option"></button>
+    <button class="option"></button>
+    <button class="option"></button>
+    <button class="option"></button>
+
+    <p id="result"></p>
+
+    <button id="nextBtn">Next</button>
+</div>
+
+<script>
+    
+    const quiz = [
+        {
+            question: "What is 5 + 5?",
+            options: ["5", "10", "15", "20"],
+            answer: 1
+        },
+        {
+            question: "Which is a programming language?",
+            options: ["HTML", "CSS", "JavaScript", "Photoshop"],
+            answer: 2
+        },
+        {
+        question: "HTML stands for?",
+        options: [
+            "Hyper Text Markup Language",
+            "High Text Machine Language",
+            "Hyper Tool Markup Language",
+            "None"
+        ],
+        answer: 0
+        },
+        {
+        question:"Which tag is used to create a button in HTML?",
+        options: [ "<input>", "<btn>", "<button>","<click>"],
+        answer: 2
+        },
+        {
+        question: "Which method is used to get an element by ID?",
+        options:[ "getElement()","getElementByClass()","getElementById()","queryId()"],
+        answer: 2
+        },
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionBtns = document.getElementsByClassName("option");
+    const resultEl = document.getElementById("result");
+    const nextBtn = document.getElementById("nextBtn");
+
+    loadQuestion();
+
+    function loadQuestion() {
+        let q = quiz[current];
+        questionEl.textContent = q.question;
+
+        for (let i = 0; i < optionBtns.length; i++) {
+            optionBtns[i].textContent = q.options[i];
+            optionBtns[i].disabled = false;
+
+            optionBtns[i].onclick = function () {
+                checkAnswer(i);
+            };
+        }
+
+        resultEl.textContent = "";
+        nextBtn.style.display = "none";
+    }
+
+    function checkAnswer(selected) {
+        if (selected === quiz[current].answer) {
+            resultEl.textContent = " Correct";
+            score++;
+        } else {
+            resultEl.textContent = " Wrong";
+        }
+
+        for (let i = 0; i < optionBtns.length; i++) {
+            optionBtns[i].disabled = true;
+        }
+
+        nextBtn.style.display = "block";
+    }
+
+    nextBtn.onclick = function () {
+        current++;
+
+        if (current < quiz.length) {
+            loadQuestion();
+        } else {
+            questionEl.textContent = "Quiz Finished 🎉";
+            document.querySelector(".quiz-box").innerHTML =
+                "<h2>Your Score: " + score + "/" + quiz.length + "</h2>";
+        }
+    };
+</script>
+
+</body>
+</html>
+
